@@ -10,19 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiRouteImport } from './routes/ai'
 import { Route as CbtRouteImport } from './routes/cbt'
 import { Route as CurriculumRouteImport } from './routes/curriculum'
 import { Route as FinanceRouteImport } from './routes/finance'
+import { Route as LearningRouteImport } from './routes/learning'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as MembersRouteImport } from './routes/members'
 import { Route as NotebankRouteImport } from './routes/notebank'
 import { Route as QuestionbankRouteImport } from './routes/questionbank'
 import { Route as StudentsRouteImport } from './routes/students'
+import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as AiIndexRouteImport } from './routes/ai.index'
+import { Route as AiAdminRouteImport } from './routes/ai.admin'
 import { Route as CbtIndexRouteImport } from './routes/cbt.index'
 import { Route as CbtExamIdRouteImport } from './routes/cbt.$examId'
 import { Route as CbtMyRouteImport } from './routes/cbt.my'
 import { Route as CbtNewRouteImport } from './routes/cbt.new'
 import { Route as CurriculumIndexRouteImport } from './routes/curriculum.index'
 import { Route as FinanceIndexRouteImport } from './routes/finance.index'
+import { Route as FinanceAccountsRouteImport } from './routes/finance.accounts'
+import { Route as FinanceCatalogueRouteImport } from './routes/finance.catalogue'
+import { Route as FinanceMyRouteImport } from './routes/finance.my'
+import { Route as FinancePaymentsRouteImport } from './routes/finance.payments'
+import { Route as FinanceRefundsRouteImport } from './routes/finance.refunds'
+import { Route as LearningIndexRouteImport } from './routes/learning.index'
+import { Route as LearningReportsRouteImport } from './routes/learning.reports'
+import { Route as MembersIndexRouteImport } from './routes/members.index'
 import { Route as NotebankIndexRouteImport } from './routes/notebank.index'
 import { Route as NotebankNoteIdRouteImport } from './routes/notebank.$noteId'
 import { Route as NotebankReviewRouteImport } from './routes/notebank.review'
@@ -38,10 +52,19 @@ import { Route as CbtResultsIndexRouteImport } from './routes/cbt.results.index'
 import { Route as CbtResultsExamIdRouteImport } from './routes/cbt.results.$examId'
 import { Route as CbtReviewExamIdRouteImport } from './routes/cbt.review.$examId'
 import { Route as CbtTakeAttemptIdRouteImport } from './routes/cbt.take.$attemptId'
+import { Route as FinanceInvoicesIndexRouteImport } from './routes/finance.invoices.index'
+import { Route as FinanceInvoicesInvoiceIdRouteImport } from './routes/finance.invoices.$invoiceId'
+import { Route as FinanceInvoicesNewRouteImport } from './routes/finance.invoices.new'
+import { Route as LearningStudentStudentIdRouteImport } from './routes/learning.student.$studentId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiRoute = AiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CbtRoute = CbtRouteImport.update({
@@ -59,9 +82,19 @@ const FinanceRoute = FinanceRouteImport.update({
   path: '/finance',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearningRoute = LearningRouteImport.update({
+  id: '/learning',
+  path: '/learning',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembersRoute = MembersRouteImport.update({
+  id: '/members',
+  path: '/members',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotebankRoute = NotebankRouteImport.update({
@@ -78,6 +111,21 @@ const StudentsRoute = StudentsRouteImport.update({
   id: '/students',
   path: '/students',
   getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiIndexRoute = AiIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AiRoute,
+} as any)
+const AiAdminRoute = AiAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AiRoute,
 } as any)
 const CbtIndexRoute = CbtIndexRouteImport.update({
   id: '/',
@@ -108,6 +156,46 @@ const FinanceIndexRoute = FinanceIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => FinanceRoute,
+} as any)
+const FinanceAccountsRoute = FinanceAccountsRouteImport.update({
+  id: '/accounts',
+  path: '/accounts',
+  getParentRoute: () => FinanceRoute,
+} as any)
+const FinanceCatalogueRoute = FinanceCatalogueRouteImport.update({
+  id: '/catalogue',
+  path: '/catalogue',
+  getParentRoute: () => FinanceRoute,
+} as any)
+const FinanceMyRoute = FinanceMyRouteImport.update({
+  id: '/my',
+  path: '/my',
+  getParentRoute: () => FinanceRoute,
+} as any)
+const FinancePaymentsRoute = FinancePaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => FinanceRoute,
+} as any)
+const FinanceRefundsRoute = FinanceRefundsRouteImport.update({
+  id: '/refunds',
+  path: '/refunds',
+  getParentRoute: () => FinanceRoute,
+} as any)
+const LearningIndexRoute = LearningIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LearningRoute,
+} as any)
+const LearningReportsRoute = LearningReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => LearningRoute,
+} as any)
+const MembersIndexRoute = MembersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MembersRoute,
 } as any)
 const NotebankIndexRoute = NotebankIndexRouteImport.update({
   id: '/',
@@ -184,19 +272,52 @@ const CbtTakeAttemptIdRoute = CbtTakeAttemptIdRouteImport.update({
   path: '/take/$attemptId',
   getParentRoute: () => CbtRoute,
 } as any)
+const FinanceInvoicesIndexRoute = FinanceInvoicesIndexRouteImport.update({
+  id: '/invoices/',
+  path: '/invoices/',
+  getParentRoute: () => FinanceRoute,
+} as any)
+const FinanceInvoicesInvoiceIdRoute =
+  FinanceInvoicesInvoiceIdRouteImport.update({
+    id: '/invoices/$invoiceId',
+    path: '/invoices/$invoiceId',
+    getParentRoute: () => FinanceRoute,
+  } as any)
+const FinanceInvoicesNewRoute = FinanceInvoicesNewRouteImport.update({
+  id: '/invoices/new',
+  path: '/invoices/new',
+  getParentRoute: () => FinanceRoute,
+} as any)
+const LearningStudentStudentIdRoute =
+  LearningStudentStudentIdRouteImport.update({
+    id: '/student/$studentId',
+    path: '/student/$studentId',
+    getParentRoute: () => LearningRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai': typeof AiRouteWithChildren
   '/cbt': typeof CbtRouteWithChildren
   '/curriculum': typeof CurriculumRouteWithChildren
   '/finance': typeof FinanceRouteWithChildren
+  '/learning': typeof LearningRouteWithChildren
   '/login': typeof LoginRoute
+  '/members': typeof MembersRouteWithChildren
   '/notebank': typeof NotebankRouteWithChildren
   '/questionbank': typeof QuestionbankRouteWithChildren
   '/students': typeof StudentsRouteWithChildren
+  '/welcome': typeof WelcomeRoute
+  '/ai/admin': typeof AiAdminRoute
   '/cbt/$examId': typeof CbtExamIdRoute
   '/cbt/my': typeof CbtMyRoute
   '/cbt/new': typeof CbtNewRoute
+  '/finance/accounts': typeof FinanceAccountsRoute
+  '/finance/catalogue': typeof FinanceCatalogueRoute
+  '/finance/my': typeof FinanceMyRoute
+  '/finance/payments': typeof FinancePaymentsRoute
+  '/finance/refunds': typeof FinanceRefundsRoute
+  '/learning/reports': typeof LearningReportsRoute
   '/notebank/$noteId': typeof NotebankNoteIdRoute
   '/notebank/review': typeof NotebankReviewRoute
   '/questionbank/$questionId': typeof QuestionbankQuestionIdRoute
@@ -204,9 +325,12 @@ export interface FileRoutesByFullPath {
   '/questionbank/review': typeof QuestionbankReviewRoute
   '/students/$studentId': typeof StudentsStudentIdRoute
   '/students/classes': typeof StudentsClassesRoute
+  '/ai/': typeof AiIndexRoute
   '/cbt/': typeof CbtIndexRoute
   '/curriculum/': typeof CurriculumIndexRoute
   '/finance/': typeof FinanceIndexRoute
+  '/learning/': typeof LearningIndexRoute
+  '/members/': typeof MembersIndexRoute
   '/notebank/': typeof NotebankIndexRoute
   '/questionbank/': typeof QuestionbankIndexRoute
   '/students/': typeof StudentsIndexRoute
@@ -214,14 +338,26 @@ export interface FileRoutesByFullPath {
   '/cbt/results/$examId': typeof CbtResultsExamIdRoute
   '/cbt/review/$examId': typeof CbtReviewExamIdRoute
   '/cbt/take/$attemptId': typeof CbtTakeAttemptIdRoute
+  '/finance/invoices/$invoiceId': typeof FinanceInvoicesInvoiceIdRoute
+  '/finance/invoices/new': typeof FinanceInvoicesNewRoute
+  '/learning/student/$studentId': typeof LearningStudentStudentIdRoute
   '/cbt/results/': typeof CbtResultsIndexRoute
+  '/finance/invoices/': typeof FinanceInvoicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/welcome': typeof WelcomeRoute
+  '/ai/admin': typeof AiAdminRoute
   '/cbt/$examId': typeof CbtExamIdRoute
   '/cbt/my': typeof CbtMyRoute
   '/cbt/new': typeof CbtNewRoute
+  '/finance/accounts': typeof FinanceAccountsRoute
+  '/finance/catalogue': typeof FinanceCatalogueRoute
+  '/finance/my': typeof FinanceMyRoute
+  '/finance/payments': typeof FinancePaymentsRoute
+  '/finance/refunds': typeof FinanceRefundsRoute
+  '/learning/reports': typeof LearningReportsRoute
   '/notebank/$noteId': typeof NotebankNoteIdRoute
   '/notebank/review': typeof NotebankReviewRoute
   '/questionbank/$questionId': typeof QuestionbankQuestionIdRoute
@@ -229,9 +365,12 @@ export interface FileRoutesByTo {
   '/questionbank/review': typeof QuestionbankReviewRoute
   '/students/$studentId': typeof StudentsStudentIdRoute
   '/students/classes': typeof StudentsClassesRoute
+  '/ai': typeof AiIndexRoute
   '/cbt': typeof CbtIndexRoute
   '/curriculum': typeof CurriculumIndexRoute
   '/finance': typeof FinanceIndexRoute
+  '/learning': typeof LearningIndexRoute
+  '/members': typeof MembersIndexRoute
   '/notebank': typeof NotebankIndexRoute
   '/questionbank': typeof QuestionbankIndexRoute
   '/students': typeof StudentsIndexRoute
@@ -239,21 +378,36 @@ export interface FileRoutesByTo {
   '/cbt/results/$examId': typeof CbtResultsExamIdRoute
   '/cbt/review/$examId': typeof CbtReviewExamIdRoute
   '/cbt/take/$attemptId': typeof CbtTakeAttemptIdRoute
+  '/finance/invoices/$invoiceId': typeof FinanceInvoicesInvoiceIdRoute
+  '/finance/invoices/new': typeof FinanceInvoicesNewRoute
+  '/learning/student/$studentId': typeof LearningStudentStudentIdRoute
   '/cbt/results': typeof CbtResultsIndexRoute
+  '/finance/invoices': typeof FinanceInvoicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai': typeof AiRouteWithChildren
   '/cbt': typeof CbtRouteWithChildren
   '/curriculum': typeof CurriculumRouteWithChildren
   '/finance': typeof FinanceRouteWithChildren
+  '/learning': typeof LearningRouteWithChildren
   '/login': typeof LoginRoute
+  '/members': typeof MembersRouteWithChildren
   '/notebank': typeof NotebankRouteWithChildren
   '/questionbank': typeof QuestionbankRouteWithChildren
   '/students': typeof StudentsRouteWithChildren
+  '/welcome': typeof WelcomeRoute
+  '/ai/admin': typeof AiAdminRoute
   '/cbt/$examId': typeof CbtExamIdRoute
   '/cbt/my': typeof CbtMyRoute
   '/cbt/new': typeof CbtNewRoute
+  '/finance/accounts': typeof FinanceAccountsRoute
+  '/finance/catalogue': typeof FinanceCatalogueRoute
+  '/finance/my': typeof FinanceMyRoute
+  '/finance/payments': typeof FinancePaymentsRoute
+  '/finance/refunds': typeof FinanceRefundsRoute
+  '/learning/reports': typeof LearningReportsRoute
   '/notebank/$noteId': typeof NotebankNoteIdRoute
   '/notebank/review': typeof NotebankReviewRoute
   '/questionbank/$questionId': typeof QuestionbankQuestionIdRoute
@@ -261,9 +415,12 @@ export interface FileRoutesById {
   '/questionbank/review': typeof QuestionbankReviewRoute
   '/students/$studentId': typeof StudentsStudentIdRoute
   '/students/classes': typeof StudentsClassesRoute
+  '/ai/': typeof AiIndexRoute
   '/cbt/': typeof CbtIndexRoute
   '/curriculum/': typeof CurriculumIndexRoute
   '/finance/': typeof FinanceIndexRoute
+  '/learning/': typeof LearningIndexRoute
+  '/members/': typeof MembersIndexRoute
   '/notebank/': typeof NotebankIndexRoute
   '/questionbank/': typeof QuestionbankIndexRoute
   '/students/': typeof StudentsIndexRoute
@@ -271,22 +428,37 @@ export interface FileRoutesById {
   '/cbt/results/$examId': typeof CbtResultsExamIdRoute
   '/cbt/review/$examId': typeof CbtReviewExamIdRoute
   '/cbt/take/$attemptId': typeof CbtTakeAttemptIdRoute
+  '/finance/invoices/$invoiceId': typeof FinanceInvoicesInvoiceIdRoute
+  '/finance/invoices/new': typeof FinanceInvoicesNewRoute
+  '/learning/student/$studentId': typeof LearningStudentStudentIdRoute
   '/cbt/results/': typeof CbtResultsIndexRoute
+  '/finance/invoices/': typeof FinanceInvoicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ai'
     | '/cbt'
     | '/curriculum'
     | '/finance'
+    | '/learning'
     | '/login'
+    | '/members'
     | '/notebank'
     | '/questionbank'
     | '/students'
+    | '/welcome'
+    | '/ai/admin'
     | '/cbt/$examId'
     | '/cbt/my'
     | '/cbt/new'
+    | '/finance/accounts'
+    | '/finance/catalogue'
+    | '/finance/my'
+    | '/finance/payments'
+    | '/finance/refunds'
+    | '/learning/reports'
     | '/notebank/$noteId'
     | '/notebank/review'
     | '/questionbank/$questionId'
@@ -294,9 +466,12 @@ export interface FileRouteTypes {
     | '/questionbank/review'
     | '/students/$studentId'
     | '/students/classes'
+    | '/ai/'
     | '/cbt/'
     | '/curriculum/'
     | '/finance/'
+    | '/learning/'
+    | '/members/'
     | '/notebank/'
     | '/questionbank/'
     | '/students/'
@@ -304,14 +479,26 @@ export interface FileRouteTypes {
     | '/cbt/results/$examId'
     | '/cbt/review/$examId'
     | '/cbt/take/$attemptId'
+    | '/finance/invoices/$invoiceId'
+    | '/finance/invoices/new'
+    | '/learning/student/$studentId'
     | '/cbt/results/'
+    | '/finance/invoices/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
+    | '/welcome'
+    | '/ai/admin'
     | '/cbt/$examId'
     | '/cbt/my'
     | '/cbt/new'
+    | '/finance/accounts'
+    | '/finance/catalogue'
+    | '/finance/my'
+    | '/finance/payments'
+    | '/finance/refunds'
+    | '/learning/reports'
     | '/notebank/$noteId'
     | '/notebank/review'
     | '/questionbank/$questionId'
@@ -319,9 +506,12 @@ export interface FileRouteTypes {
     | '/questionbank/review'
     | '/students/$studentId'
     | '/students/classes'
+    | '/ai'
     | '/cbt'
     | '/curriculum'
     | '/finance'
+    | '/learning'
+    | '/members'
     | '/notebank'
     | '/questionbank'
     | '/students'
@@ -329,20 +519,35 @@ export interface FileRouteTypes {
     | '/cbt/results/$examId'
     | '/cbt/review/$examId'
     | '/cbt/take/$attemptId'
+    | '/finance/invoices/$invoiceId'
+    | '/finance/invoices/new'
+    | '/learning/student/$studentId'
     | '/cbt/results'
+    | '/finance/invoices'
   id:
     | '__root__'
     | '/'
+    | '/ai'
     | '/cbt'
     | '/curriculum'
     | '/finance'
+    | '/learning'
     | '/login'
+    | '/members'
     | '/notebank'
     | '/questionbank'
     | '/students'
+    | '/welcome'
+    | '/ai/admin'
     | '/cbt/$examId'
     | '/cbt/my'
     | '/cbt/new'
+    | '/finance/accounts'
+    | '/finance/catalogue'
+    | '/finance/my'
+    | '/finance/payments'
+    | '/finance/refunds'
+    | '/learning/reports'
     | '/notebank/$noteId'
     | '/notebank/review'
     | '/questionbank/$questionId'
@@ -350,9 +555,12 @@ export interface FileRouteTypes {
     | '/questionbank/review'
     | '/students/$studentId'
     | '/students/classes'
+    | '/ai/'
     | '/cbt/'
     | '/curriculum/'
     | '/finance/'
+    | '/learning/'
+    | '/members/'
     | '/notebank/'
     | '/questionbank/'
     | '/students/'
@@ -360,18 +568,26 @@ export interface FileRouteTypes {
     | '/cbt/results/$examId'
     | '/cbt/review/$examId'
     | '/cbt/take/$attemptId'
+    | '/finance/invoices/$invoiceId'
+    | '/finance/invoices/new'
+    | '/learning/student/$studentId'
     | '/cbt/results/'
+    | '/finance/invoices/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiRoute: typeof AiRouteWithChildren
   CbtRoute: typeof CbtRouteWithChildren
   CurriculumRoute: typeof CurriculumRouteWithChildren
   FinanceRoute: typeof FinanceRouteWithChildren
+  LearningRoute: typeof LearningRouteWithChildren
   LoginRoute: typeof LoginRoute
+  MembersRoute: typeof MembersRouteWithChildren
   NotebankRoute: typeof NotebankRouteWithChildren
   QuestionbankRoute: typeof QuestionbankRouteWithChildren
   StudentsRoute: typeof StudentsRouteWithChildren
+  WelcomeRoute: typeof WelcomeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -381,6 +597,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai': {
+      id: '/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cbt': {
@@ -404,11 +627,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FinanceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learning': {
+      id: '/learning'
+      path: '/learning'
+      fullPath: '/learning'
+      preLoaderRoute: typeof LearningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/members': {
+      id: '/members'
+      path: '/members'
+      fullPath: '/members'
+      preLoaderRoute: typeof MembersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notebank': {
@@ -431,6 +668,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/students'
       preLoaderRoute: typeof StudentsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai/': {
+      id: '/ai/'
+      path: '/'
+      fullPath: '/ai/'
+      preLoaderRoute: typeof AiIndexRouteImport
+      parentRoute: typeof AiRoute
+    }
+    '/ai/admin': {
+      id: '/ai/admin'
+      path: '/admin'
+      fullPath: '/ai/admin'
+      preLoaderRoute: typeof AiAdminRouteImport
+      parentRoute: typeof AiRoute
     }
     '/cbt/': {
       id: '/cbt/'
@@ -473,6 +731,62 @@ declare module '@tanstack/react-router' {
       fullPath: '/finance/'
       preLoaderRoute: typeof FinanceIndexRouteImport
       parentRoute: typeof FinanceRoute
+    }
+    '/finance/accounts': {
+      id: '/finance/accounts'
+      path: '/accounts'
+      fullPath: '/finance/accounts'
+      preLoaderRoute: typeof FinanceAccountsRouteImport
+      parentRoute: typeof FinanceRoute
+    }
+    '/finance/catalogue': {
+      id: '/finance/catalogue'
+      path: '/catalogue'
+      fullPath: '/finance/catalogue'
+      preLoaderRoute: typeof FinanceCatalogueRouteImport
+      parentRoute: typeof FinanceRoute
+    }
+    '/finance/my': {
+      id: '/finance/my'
+      path: '/my'
+      fullPath: '/finance/my'
+      preLoaderRoute: typeof FinanceMyRouteImport
+      parentRoute: typeof FinanceRoute
+    }
+    '/finance/payments': {
+      id: '/finance/payments'
+      path: '/payments'
+      fullPath: '/finance/payments'
+      preLoaderRoute: typeof FinancePaymentsRouteImport
+      parentRoute: typeof FinanceRoute
+    }
+    '/finance/refunds': {
+      id: '/finance/refunds'
+      path: '/refunds'
+      fullPath: '/finance/refunds'
+      preLoaderRoute: typeof FinanceRefundsRouteImport
+      parentRoute: typeof FinanceRoute
+    }
+    '/learning/': {
+      id: '/learning/'
+      path: '/'
+      fullPath: '/learning/'
+      preLoaderRoute: typeof LearningIndexRouteImport
+      parentRoute: typeof LearningRoute
+    }
+    '/learning/reports': {
+      id: '/learning/reports'
+      path: '/reports'
+      fullPath: '/learning/reports'
+      preLoaderRoute: typeof LearningReportsRouteImport
+      parentRoute: typeof LearningRoute
+    }
+    '/members/': {
+      id: '/members/'
+      path: '/'
+      fullPath: '/members/'
+      preLoaderRoute: typeof MembersIndexRouteImport
+      parentRoute: typeof MembersRoute
     }
     '/notebank/': {
       id: '/notebank/'
@@ -579,8 +893,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CbtTakeAttemptIdRouteImport
       parentRoute: typeof CbtRoute
     }
+    '/finance/invoices/': {
+      id: '/finance/invoices/'
+      path: '/invoices'
+      fullPath: '/finance/invoices/'
+      preLoaderRoute: typeof FinanceInvoicesIndexRouteImport
+      parentRoute: typeof FinanceRoute
+    }
+    '/finance/invoices/$invoiceId': {
+      id: '/finance/invoices/$invoiceId'
+      path: '/invoices/$invoiceId'
+      fullPath: '/finance/invoices/$invoiceId'
+      preLoaderRoute: typeof FinanceInvoicesInvoiceIdRouteImport
+      parentRoute: typeof FinanceRoute
+    }
+    '/finance/invoices/new': {
+      id: '/finance/invoices/new'
+      path: '/invoices/new'
+      fullPath: '/finance/invoices/new'
+      preLoaderRoute: typeof FinanceInvoicesNewRouteImport
+      parentRoute: typeof FinanceRoute
+    }
+    '/learning/student/$studentId': {
+      id: '/learning/student/$studentId'
+      path: '/student/$studentId'
+      fullPath: '/learning/student/$studentId'
+      preLoaderRoute: typeof LearningStudentStudentIdRouteImport
+      parentRoute: typeof LearningRoute
+    }
   }
 }
+
+interface AiRouteChildren {
+  AiAdminRoute: typeof AiAdminRoute
+  AiIndexRoute: typeof AiIndexRoute
+}
+
+const AiRouteChildren: AiRouteChildren = {
+  AiAdminRoute: AiAdminRoute,
+  AiIndexRoute: AiIndexRoute,
+}
+
+const AiRouteWithChildren = AiRoute._addFileChildren(AiRouteChildren)
 
 interface CbtRouteChildren {
   CbtExamIdRoute: typeof CbtExamIdRoute
@@ -621,15 +975,58 @@ const CurriculumRouteWithChildren = CurriculumRoute._addFileChildren(
 )
 
 interface FinanceRouteChildren {
+  FinanceAccountsRoute: typeof FinanceAccountsRoute
+  FinanceCatalogueRoute: typeof FinanceCatalogueRoute
+  FinanceMyRoute: typeof FinanceMyRoute
+  FinancePaymentsRoute: typeof FinancePaymentsRoute
+  FinanceRefundsRoute: typeof FinanceRefundsRoute
   FinanceIndexRoute: typeof FinanceIndexRoute
+  FinanceInvoicesInvoiceIdRoute: typeof FinanceInvoicesInvoiceIdRoute
+  FinanceInvoicesNewRoute: typeof FinanceInvoicesNewRoute
+  FinanceInvoicesIndexRoute: typeof FinanceInvoicesIndexRoute
 }
 
 const FinanceRouteChildren: FinanceRouteChildren = {
+  FinanceAccountsRoute: FinanceAccountsRoute,
+  FinanceCatalogueRoute: FinanceCatalogueRoute,
+  FinanceMyRoute: FinanceMyRoute,
+  FinancePaymentsRoute: FinancePaymentsRoute,
+  FinanceRefundsRoute: FinanceRefundsRoute,
   FinanceIndexRoute: FinanceIndexRoute,
+  FinanceInvoicesInvoiceIdRoute: FinanceInvoicesInvoiceIdRoute,
+  FinanceInvoicesNewRoute: FinanceInvoicesNewRoute,
+  FinanceInvoicesIndexRoute: FinanceInvoicesIndexRoute,
 }
 
 const FinanceRouteWithChildren =
   FinanceRoute._addFileChildren(FinanceRouteChildren)
+
+interface LearningRouteChildren {
+  LearningReportsRoute: typeof LearningReportsRoute
+  LearningIndexRoute: typeof LearningIndexRoute
+  LearningStudentStudentIdRoute: typeof LearningStudentStudentIdRoute
+}
+
+const LearningRouteChildren: LearningRouteChildren = {
+  LearningReportsRoute: LearningReportsRoute,
+  LearningIndexRoute: LearningIndexRoute,
+  LearningStudentStudentIdRoute: LearningStudentStudentIdRoute,
+}
+
+const LearningRouteWithChildren = LearningRoute._addFileChildren(
+  LearningRouteChildren,
+)
+
+interface MembersRouteChildren {
+  MembersIndexRoute: typeof MembersIndexRoute
+}
+
+const MembersRouteChildren: MembersRouteChildren = {
+  MembersIndexRoute: MembersIndexRoute,
+}
+
+const MembersRouteWithChildren =
+  MembersRoute._addFileChildren(MembersRouteChildren)
 
 interface NotebankRouteChildren {
   NotebankNoteIdRoute: typeof NotebankNoteIdRoute
@@ -683,13 +1080,17 @@ const StudentsRouteWithChildren = StudentsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiRoute: AiRouteWithChildren,
   CbtRoute: CbtRouteWithChildren,
   CurriculumRoute: CurriculumRouteWithChildren,
   FinanceRoute: FinanceRouteWithChildren,
+  LearningRoute: LearningRouteWithChildren,
   LoginRoute: LoginRoute,
+  MembersRoute: MembersRouteWithChildren,
   NotebankRoute: NotebankRouteWithChildren,
   QuestionbankRoute: QuestionbankRouteWithChildren,
   StudentsRoute: StudentsRouteWithChildren,
+  WelcomeRoute: WelcomeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
