@@ -185,8 +185,8 @@ export function validateDraftInvoice(i: DraftInvoiceInput): string[] {
 export function buildInvoiceItems(items: DraftItemInput[]) {
   return items.map((it) => {
     const o: Record<string, unknown> = { product_id: it.productId, quantity: it.quantity };
-    if (it.discountCode?.trim()) o.discount_code = it.discountCode.trim();
-    if (it.description?.trim()) o.description = it.description.trim();
+    if (it.discountCode?.trim()) o["discount_code"] = it.discountCode.trim();
+    if (it.description?.trim()) o["description"] = it.description.trim();
     return o;
   });
 }

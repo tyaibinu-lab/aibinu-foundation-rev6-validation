@@ -111,7 +111,7 @@ export async function decideJob(id: string, approve: boolean, reason?: string): 
 
 // ---------- drafts produced ----------
 
-export interface DraftLink { aiContentId: string; kind: string; createdAt: string; noteId?: string; questionId?: string }
+export interface DraftLink { aiContentId: string; kind: string; createdAt: string; noteId?: string | undefined; questionId?: string | undefined }
 /** Your AI drafts still waiting for review, resolved to NoteBank / Question Bank items. */
 export async function listMyDrafts(): Promise<DraftLink[]> {
   const rows = (unwrap(await db.from("my_ai_drafts").select("ai_content_id,kind,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(100)) ?? []) as
