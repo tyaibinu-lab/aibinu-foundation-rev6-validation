@@ -3,6 +3,7 @@
 ## Communication Phase 1 — WhatsApp announcement composer (2026-11-29)
 - [ ] Build a tenant-gated, preview-first announcement workspace for students and parents; use clearly marked sample templates and synthetic recipients only.
 - [ ] Add route/home access, template-variable preview, send-disabled connection state, and focused UI tests; make no database or WhatsApp calls.
+- [ ] Add a school/organisation-profile field for the WhatsApp Business phone number; storage changes remain behind the separate schema-approval gate.
 - [ ] Hold live recipients, approved-template lookup, sending, delivery history, and webhook storage for separate database and WhatsApp connection approvals.
 
 ## Finance Phase 1 — Controlled mock-only foundation (2026-11-17)
