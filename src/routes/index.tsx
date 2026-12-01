@@ -33,7 +33,7 @@ const modules = [
   { name: "AICAS Intelligence", status: "Live — learning progress, AI drafting (worker pending)" },
   { name: "Finance", status: "Live — fees, invoices, manual payments, refunds" },
   { name: "Analytics", status: "Partial — class topic maps in Learning Progress" },
-  { name: "Communication", status: "Planned — needs schema design gate" },
+  { name: "Communication", status: "Preview — school announcements" },
   { name: "Offline", status: "Planned" },
 ];
 
@@ -74,6 +74,12 @@ function Index() {
             <Link to="/finance" className="inline-flex rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary">Open Finance</Link>
             <Link to="/learning" className="inline-flex rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary">Open Learning Progress</Link>
             <Link to="/ai" className="inline-flex rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary">Open AI Drafting</Link>
+            <Link
+              to="/communication"
+              className="inline-flex rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary"
+            >
+              Open Communication
+            </Link>
             <Link to="/members" className="inline-flex rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary">People & Invitations</Link>
           </div>
         </section>

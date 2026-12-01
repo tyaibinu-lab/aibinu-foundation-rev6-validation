@@ -128,7 +128,8 @@ export function getSampleTemplate(templateId: SampleTemplateId): SampleTemplate 
 }
 
 export function getSampleRecipientCount(audience: AnnouncementAudience, classId: string): number {
-  const classOption = SAMPLE_CLASS_OPTIONS.find((option) => option.id === classId) ?? SAMPLE_CLASS_OPTIONS[0];
+  const classOption =
+    SAMPLE_CLASS_OPTIONS.find((option) => option.id === classId) ?? SAMPLE_CLASS_OPTIONS[0];
   return classOption?.counts[audience] ?? 0;
 }
 

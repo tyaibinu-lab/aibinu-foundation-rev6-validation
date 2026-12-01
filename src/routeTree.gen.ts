@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiRouteImport } from './routes/ai'
 import { Route as CbtRouteImport } from './routes/cbt'
+import { Route as CommunicationRouteImport } from './routes/communication'
 import { Route as CurriculumRouteImport } from './routes/curriculum'
 import { Route as FinanceRouteImport } from './routes/finance'
 import { Route as LearningRouteImport } from './routes/learning'
@@ -27,6 +28,7 @@ import { Route as CbtIndexRouteImport } from './routes/cbt.index'
 import { Route as CbtExamIdRouteImport } from './routes/cbt.$examId'
 import { Route as CbtMyRouteImport } from './routes/cbt.my'
 import { Route as CbtNewRouteImport } from './routes/cbt.new'
+import { Route as CommunicationIndexRouteImport } from './routes/communication.index'
 import { Route as CurriculumIndexRouteImport } from './routes/curriculum.index'
 import { Route as FinanceIndexRouteImport } from './routes/finance.index'
 import { Route as FinanceAccountsRouteImport } from './routes/finance.accounts'
@@ -70,6 +72,11 @@ const AiRoute = AiRouteImport.update({
 const CbtRoute = CbtRouteImport.update({
   id: '/cbt',
   path: '/cbt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunicationRoute = CommunicationRouteImport.update({
+  id: '/communication',
+  path: '/communication',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CurriculumRoute = CurriculumRouteImport.update({
@@ -146,6 +153,11 @@ const CbtNewRoute = CbtNewRouteImport.update({
   id: '/new',
   path: '/new',
   getParentRoute: () => CbtRoute,
+} as any)
+const CommunicationIndexRoute = CommunicationIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CommunicationRoute,
 } as any)
 const CurriculumIndexRoute = CurriculumIndexRouteImport.update({
   id: '/',
@@ -299,6 +311,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai': typeof AiRouteWithChildren
   '/cbt': typeof CbtRouteWithChildren
+  '/communication': typeof CommunicationRouteWithChildren
   '/curriculum': typeof CurriculumRouteWithChildren
   '/finance': typeof FinanceRouteWithChildren
   '/learning': typeof LearningRouteWithChildren
@@ -327,6 +340,7 @@ export interface FileRoutesByFullPath {
   '/students/classes': typeof StudentsClassesRoute
   '/ai/': typeof AiIndexRoute
   '/cbt/': typeof CbtIndexRoute
+  '/communication/': typeof CommunicationIndexRoute
   '/curriculum/': typeof CurriculumIndexRoute
   '/finance/': typeof FinanceIndexRoute
   '/learning/': typeof LearningIndexRoute
@@ -367,6 +381,7 @@ export interface FileRoutesByTo {
   '/students/classes': typeof StudentsClassesRoute
   '/ai': typeof AiIndexRoute
   '/cbt': typeof CbtIndexRoute
+  '/communication': typeof CommunicationIndexRoute
   '/curriculum': typeof CurriculumIndexRoute
   '/finance': typeof FinanceIndexRoute
   '/learning': typeof LearningIndexRoute
@@ -389,6 +404,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/ai': typeof AiRouteWithChildren
   '/cbt': typeof CbtRouteWithChildren
+  '/communication': typeof CommunicationRouteWithChildren
   '/curriculum': typeof CurriculumRouteWithChildren
   '/finance': typeof FinanceRouteWithChildren
   '/learning': typeof LearningRouteWithChildren
@@ -417,6 +433,7 @@ export interface FileRoutesById {
   '/students/classes': typeof StudentsClassesRoute
   '/ai/': typeof AiIndexRoute
   '/cbt/': typeof CbtIndexRoute
+  '/communication/': typeof CommunicationIndexRoute
   '/curriculum/': typeof CurriculumIndexRoute
   '/finance/': typeof FinanceIndexRoute
   '/learning/': typeof LearningIndexRoute
@@ -440,6 +457,7 @@ export interface FileRouteTypes {
     | '/'
     | '/ai'
     | '/cbt'
+    | '/communication'
     | '/curriculum'
     | '/finance'
     | '/learning'
@@ -468,6 +486,7 @@ export interface FileRouteTypes {
     | '/students/classes'
     | '/ai/'
     | '/cbt/'
+    | '/communication/'
     | '/curriculum/'
     | '/finance/'
     | '/learning/'
@@ -508,6 +527,7 @@ export interface FileRouteTypes {
     | '/students/classes'
     | '/ai'
     | '/cbt'
+    | '/communication'
     | '/curriculum'
     | '/finance'
     | '/learning'
@@ -529,6 +549,7 @@ export interface FileRouteTypes {
     | '/'
     | '/ai'
     | '/cbt'
+    | '/communication'
     | '/curriculum'
     | '/finance'
     | '/learning'
@@ -557,6 +578,7 @@ export interface FileRouteTypes {
     | '/students/classes'
     | '/ai/'
     | '/cbt/'
+    | '/communication/'
     | '/curriculum/'
     | '/finance/'
     | '/learning/'
@@ -579,6 +601,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiRoute: typeof AiRouteWithChildren
   CbtRoute: typeof CbtRouteWithChildren
+  CommunicationRoute: typeof CommunicationRouteWithChildren
   CurriculumRoute: typeof CurriculumRouteWithChildren
   FinanceRoute: typeof FinanceRouteWithChildren
   LearningRoute: typeof LearningRouteWithChildren
@@ -611,6 +634,13 @@ declare module '@tanstack/react-router' {
       path: '/cbt'
       fullPath: '/cbt'
       preLoaderRoute: typeof CbtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/communication': {
+      id: '/communication'
+      path: '/communication'
+      fullPath: '/communication'
+      preLoaderRoute: typeof CommunicationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/curriculum': {
@@ -717,6 +747,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/cbt/new'
       preLoaderRoute: typeof CbtNewRouteImport
       parentRoute: typeof CbtRoute
+    }
+    '/communication/': {
+      id: '/communication/'
+      path: '/'
+      fullPath: '/communication/'
+      preLoaderRoute: typeof CommunicationIndexRouteImport
+      parentRoute: typeof CommunicationRoute
     }
     '/curriculum/': {
       id: '/curriculum/'
@@ -962,6 +999,18 @@ const CbtRouteChildren: CbtRouteChildren = {
 
 const CbtRouteWithChildren = CbtRoute._addFileChildren(CbtRouteChildren)
 
+interface CommunicationRouteChildren {
+  CommunicationIndexRoute: typeof CommunicationIndexRoute
+}
+
+const CommunicationRouteChildren: CommunicationRouteChildren = {
+  CommunicationIndexRoute: CommunicationIndexRoute,
+}
+
+const CommunicationRouteWithChildren = CommunicationRoute._addFileChildren(
+  CommunicationRouteChildren,
+)
+
 interface CurriculumRouteChildren {
   CurriculumIndexRoute: typeof CurriculumIndexRoute
 }
@@ -1082,6 +1131,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiRoute: AiRouteWithChildren,
   CbtRoute: CbtRouteWithChildren,
+  CommunicationRoute: CommunicationRouteWithChildren,
   CurriculumRoute: CurriculumRouteWithChildren,
   FinanceRoute: FinanceRouteWithChildren,
   LearningRoute: LearningRouteWithChildren,
