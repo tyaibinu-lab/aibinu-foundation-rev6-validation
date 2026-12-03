@@ -3,7 +3,9 @@
 ## Communication Phase 1 — WhatsApp announcement composer (2026-11-29)
 - [x] Build a tenant-gated, preview-first announcement workspace for students and parents; use clearly marked sample templates and synthetic recipients only.
 - [x] Add route/home access, template-variable preview, send-disabled connection state, and focused UI tests; make no database or WhatsApp calls.
-- [ ] Add a school/organisation-profile field for the WhatsApp Business phone number; awaiting approval to draft its storage change without applying it.
+- [x] Draft the organisation-profile phone field as an unapplied candidate and document its access/audit rules; no database project was touched.
+- [ ] Add the actual profile save form and persistent storage only after a separate migration gate is approved; WhatsApp sending remains disabled.
+- [ ] Implement an organisation-profile field that saves the WhatsApp Business number through approved tenant-scoped storage; keep sending disabled until separate delivery gates are approved.
 - [ ] Live recipients, approved-template lookup, sending, delivery history, and webhook storage await a separate data gate and WhatsApp Business connection.
 
 ## Finance Phase 1 — Controlled mock-only foundation (2026-11-17)
