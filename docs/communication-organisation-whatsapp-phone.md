@@ -6,7 +6,7 @@ Draft only. The SQL candidate is in `docs/migration-candidates/20261203003000_co
 
 ## Proposed storage
 
-- Add nullable `organisations.whatsapp_business_phone` to the existing organisation profile, not a standalone settings record.
+- Add nullable `organisations.whatsapp_business_phone` to the existing organisation profile after the canonical baseline, not a standalone settings record.
 - Store only the public-facing Business contact number, normalized to E.164 (`+` followed by 1–15 digits, starting 1–9). No access tokens, API keys, or WhatsApp credentials are stored.
 - Existing authenticated organisation members can read the organisation profile under `orgs_read`; therefore they can read this contact number too.
 - Add only column-level `UPDATE` for `authenticated`. The existing `orgs_update` row policy still requires `can_manage_organisation` and current-organisation context, so the existing `organisation.manage` permission remains authoritative. No table-wide grant or new RLS policy is added.

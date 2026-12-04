@@ -1,6 +1,6 @@
 -- UNAPPLIED SOURCE CANDIDATE. Keep outside tool-managed supabase/migrations.
 -- Do not run against either Supabase project. Requires a separate migration gate.
--- Target: the existing Rev6 organisations table after migration 001.
+-- Target: the existing organisations table after the canonical baseline and approved migrations.
 -- Stores only the organisation's contact number; no WhatsApp credentials/tokens.
 BEGIN;
 SET LOCAL lock_timeout = '10s';
